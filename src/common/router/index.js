@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import AppLayout from '../layout/AppLayout.vue'
-// import AuthLayout from '../layouts/AuthLayout.vue'
+import AuthLayout from '../layout/AuthLayout.vue'
 import NProgress from '../../plugins/nprogress.js'
 
 const routes = [
@@ -17,7 +17,7 @@ const routes = [
       {
         path: 'pendaftaran',
         name: 'pendaftaran',
-        component: () => import('@/modules/pendaftaran/views/PendaftaranView.vue'),
+        component: () => import('@/modules/registration/views/RegistrationView.vue'),
         meta:      { topbar: 'Pendaftaran'},
       },
       // {
@@ -82,17 +82,17 @@ const routes = [
       // }
     ]
   },
-  // {
-  //   path: '/auth',
-  //   component: AuthLayout,
-  //   children: [
-  //     {
-  //       path: 'login',
-  //       name: 'login',
-  //       component: () => import('@/modules/auth/views/LoginView.vue')
-  //     }
-  //   ]
-  // }
+  {
+    path: '/auth',
+    component: AuthLayout,
+    children: [
+      {
+        path: '',
+        name: 'login',
+        component: () => import('@/modules/auth/views/LoginView.vue')
+      }
+    ]
+  }
 ]
 
 const router = createRouter({
