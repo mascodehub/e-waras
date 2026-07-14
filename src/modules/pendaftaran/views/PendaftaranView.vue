@@ -166,7 +166,6 @@ onMounted(() => {
 .content-card {
   filter: drop-shadow(0 0 0.05rem #699C77);
   padding: 1em;
-  border: 1px solid #699C77;
   background-color: white;
   border-radius: 10px;
 }
