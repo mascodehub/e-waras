@@ -7,7 +7,7 @@ import Button from 'primevue/button'
 </script>
 
 <template>
-  <div class="h-full w-full flex items-center justify-center">
+  <div class="container-fluid h-full w-full flex items-center justify-center">
     <div class="main-card w-[65%] h-[65%]">
       <div class="grid grid-cols-[40%_60%] h-full">
         <div class="logo h-full" style="background-image: url('/logo.jpg');">
@@ -52,4 +52,12 @@ import Button from 'primevue/button'
   border: 1px solid #699C77;
 }
 
+.container-fluid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)),
+    url('/logo.jpg');
+  background-size: cover;
+  background-position: center;
+
+}
 </style>

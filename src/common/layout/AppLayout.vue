@@ -3,7 +3,7 @@ import { ref, onMounted, onUnmounted, computed, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 
 import { useAppStore } from '@/stores/app.js'
-const appStore   = useAppStore()
+const appStore = useAppStore()
 
 let list_menu = [
     {
@@ -55,10 +55,10 @@ let list_menu = [
                     </div>
                     <span class="logo-text">e-waras</span>
                 </div>
-                <Divider style="margin: 0.6em 0 !important;"/>
-                <div class="sidebar-menu-section">
-                    <a :class="['sidebar-button', { 'active': appStore.topbar == item.MENU_NAME }]" v-for="item in list_menu" :href=item.URL
-                        :key="item.IDMENU">
+                <Divider style="margin: 0.6em 0 !important;" />
+                <div class="sidebar-menu-section mt-8">
+                    <a :class="['sidebar-button', { 'active': appStore.topbar == item.MENU_NAME }]"
+                        v-for="item in list_menu" :href=item.URL :key="item.IDMENU">
                         <i :class=item.ICON></i> {{ item.MENU_NAME }}
                     </a>
                 </div>
@@ -71,7 +71,7 @@ let list_menu = [
             </div>
         </aside>
 
-        <div class="content w-auto h-screen">
+        <div class="content w-auto">
             <div class="content-inner min-h-full text-sm">
                 <router-view />
             </div>
@@ -82,7 +82,7 @@ let list_menu = [
 
 <style scoped>
 .app-container {
-    color: #1A4D2E;
+    color: #1A4D2E !important;
 }
 
 i {
@@ -96,7 +96,7 @@ i {
     top: 0;
     width: 15rem;
     min-height: 100%;
-    z-index: 10;
+    z-index: 100;
 }
 
 .sidebar-inner {
@@ -129,7 +129,7 @@ i {
     padding: 0.8em 1em;
     font-size: 9pt;
     font-weight: bold;
-    margin: 0.8em 0;
+    margin: 1em 0;
     color: #1A4D2E;
 }
 
@@ -140,15 +140,19 @@ i {
 }
 
 .sidebar .sidebar-menu-section .sidebar-button.active {
-    background-color: #AFEEE9;
+    background-color: #1A4D2E;
     border-radius: 8px;
     padding: 0.8em 1em;
     font-weight: bold;
-    
+    color: #F7F5F0;
+}
+
+.sidebar .sidebar-menu-section .sidebar-button.active i {
+    color: #F7F5F0;
 }
 
 .sidebar .sidebar-menu-section .sidebar-button.active:hover {
-    background-color: #96ccc8;
+    background-color: #4F825E;
     cursor: pointer;
 }
 
@@ -160,15 +164,15 @@ i {
     filter: drop-shadow(0 0 0.05rem #699C77);
     font-weight: bold;
     text-align: right;
-    z-index: 1;
+    z-index: 10;
 }
 
-.topbar .fa-bell:hover:before{
+.topbar .fa-bell:hover:before {
     font-weight: 900;
     cursor: pointer;
 }
 
-.topbar .topbar-content{
+.topbar .topbar-content {
     margin-left: 15rem;
 }
 
@@ -179,6 +183,4 @@ i {
 .content .content-inner {
     background-color: #f5faf7;
 }
-
-
 </style>
