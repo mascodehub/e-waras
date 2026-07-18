@@ -23,7 +23,7 @@
 </style>
 
 <template>
-  <div class="flex flex-col min-h-screen p-5 pt-14">
+  <div class="min-h-screen p-5 pt-14">
     <Tabs v-model:value="activeTab">
       <TabList>
         <Tab value="tabList" @click="tabList">List</Tab>
@@ -46,11 +46,10 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, reactive } from 'vue';
 
 import RegistrationTabList from './RegistrationTabList.vue';
 import RegistrationTabAddEdit from './RegistrationTabAddEdit.vue';
-
 
 const showPendaftaran = ref('')
 const activeTab = ref('tabList');
