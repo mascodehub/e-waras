@@ -35,7 +35,7 @@
           <RegistrationTabList @btnPendaftaran="isShowPendaftaran" />
         </TabPanel>
         <TabPanel value="tabAddEdit">
-          <RegistrationTabAddEdit />
+          <RegistrationTabAddEdit @btnPendaftaran="isShowPendaftaran" />
         </TabPanel>
       </TabPanels>
     </Tabs>
@@ -56,7 +56,7 @@ const activeTab = ref('tabList');
 
 function isShowPendaftaran(data) {
   showPendaftaran.value = data;
-  activeTab.value = 'tabAddEdit';
+  activeTab.value = data ? 'tabAddEdit' : 'tabList';
 }
 
 function tabList() {

@@ -17,8 +17,8 @@
                   NIK
                </label>
                <div class="grid grid-cols-[auto_25%] items-center gap-2 ">
-                  <InputText class="w-full text-xs" id="on_label" v-model="inNIK" autocomplete="off" size="small"
-                     placeholder="Masukkan NIK" />
+                  <InputText class="w-full text-xs" id="on_label" @keypress="onlyNumber" v-model="formRegistration.nik"
+                     autocomplete="off" size="small" placeholder="Masukkan NIK" />
 
                   <Button severity="contrast" size="small" @click="findPatient">
                      <i class="fa fa-search text-xs"></i>
@@ -31,7 +31,7 @@
                <label class="label">
                   Nama
                </label>
-               <InputText class="w-full text-xs" id="on_label" :disabled="!newPatient" v-model="inName"
+               <InputText class="w-full text-xs" id="on_label" :disabled="!newPatient" v-model="formRegistration.name"
                   autocomplete="off" size="small" placeholder="Masukkan Nama" />
             </div>
 
@@ -39,16 +39,18 @@
                <label class="label">
                   Jenis Kelamin
                </label>
-               <Select class="w-full text-xs" v-model="inGender" :disabled="!newPatient" :options="gender"
-                  optionLabel="label" optionValue="value" placeholder="Pilih Jenis Kelamin" size="small" />
+               <Select class="w-full text-xs" v-model="formRegistration.gender" :disabled="!newPatient"
+                  :options="gender" optionLabel="label" optionValue="value" placeholder="Pilih Jenis Kelamin"
+                  size="small" />
             </div>
 
             <div class="grid grid-cols-[20%_80%] mb-5 items-center">
                <label class="label">
                   Tempat Lahir
                </label>
-               <Select class="w-full text-xs" v-model="inBirthPlace" :disabled="!newPatient" :options="languages"
-                  optionLabel="label" optionValue="value" placeholder="Pilih Tempat Lahir" showClear size="small" />
+               <Select class="w-full text-xs" v-model="formRegistration.birthplace" :disabled="!newPatient"
+                  :options="languages" optionLabel="label" optionValue="value" placeholder="Pilih Tempat Lahir"
+                  showClear size="small" />
             </div>
 
             <div class="grid grid-cols-[20%_80%] mb-5 items-center">
@@ -56,15 +58,16 @@
                   Tanggal Lahir
                </label>
 
-               <DatePicker class="text-xs" v-model="inBirthDate" :disabled="!newPatient" showIcon fluid
-                  iconDisplay="input" inputId="endDate" dateFormat="dd/mm/yy" placeholder="Pilih Tanggal Lahir" size="small" />
+               <DatePicker class="text-xs" v-model="formRegistration.birthdate" :disabled="!newPatient" showIcon fluid
+                  iconDisplay="input" inputId="endDate" dateFormat="dd/mm/yy" placeholder="Pilih Tanggal Lahir"
+                  size="small" />
             </div>
 
             <div class="grid grid-cols-[20%_80%] mb-5 items-center">
                <label class="label">
                   Golongan Darah
                </label>
-               <Select class="w-full text-xs" v-model="inBlood" :disabled="!newPatient" :options="blood"
+               <Select class="w-full text-xs" v-model="formRegistration.blood" :disabled="!newPatient" :options="blood"
                   optionLabel="label" optionValue="value" placeholder="Pilih Golongan Darah" size="small" />
             </div>
 
@@ -72,7 +75,7 @@
                <label class="label">
                   Pekerjaan
                </label>
-               <InputText class="w-full text-xs" id="on_label" v-model="inJob" :disabled="!newPatient"
+               <InputText class="w-full text-xs" id="on_label" v-model="formRegistration.job" :disabled="!newPatient"
                   autocomplete="off" size="small" placeholder="Masukkan Pekerjaan" />
             </div>
 
@@ -80,54 +83,56 @@
                <label class="label">
                   No HP
                </label>
-               <InputText class="w-full text-xs" id="on_label" v-model="inPhone" :disabled="!newPatient"
-                  autocomplete="off" size="small" placeholder="Masukkan No HP" />
+               <InputText class="w-full text-xs" id="on_label" @keypress="onlyNumber" v-model="formRegistration.phone"
+                  autocomplete="off" size="small" placeholder="Masukkan No HP" maxlength="15" :disabled="!newPatient" />
             </div>
 
          </div>
 
          <div class="w-full md:p-2 p-2 pt-0">
-            
+
             <div class="grid grid-cols-[20%_80%] mb-5 items-center">
                <label class="label">
                   Kode Pos
                </label>
-               <InputText class="w-full text-xs" id="on_label" v-model="inPhone" :disabled="!newPatient"
-                  autocomplete="off" size="small" placeholder="Masukkan Kode Pos" />
+               <InputText class="w-full text-xs" id="on_label" @keypress="onlyNumber"
+                  v-model="formRegistration.postalcode" autocomplete="off" size="small" placeholder="Masukkan Kode Pos"
+                  maxlength="5" :disabled="!newPatient" />
+
             </div>
             <div class="grid grid-cols-[20%_80%] mb-5 items-center">
                <label class="label">
                   Provinsi
                </label>
-               <Select class="w-full text-xs" v-model="inBlood" :disabled="!newPatient" :options="blood"
-                  optionLabel="label" optionValue="value" placeholder="Pilih Provinsi" size="small" />
+               <Select class="w-full text-xs" v-model="formRegistration.province" :disabled="!newRegion" @change="getCity"
+                  :options="dataRegion.province" optionLabel="label" optionValue="value" placeholder="Pilih Provinsi" size="small" filter />
             </div>
             <div class="grid grid-cols-[20%_80%] mb-5 items-center">
                <label class="label">
                   Kabupaten / Kota
                </label>
-               <Select class="w-full text-xs" v-model="inBlood" :disabled="!newPatient" :options="blood"
+               <Select class="w-full text-xs" v-model="formRegistration.city" :disabled="!newRegion" @change="getDistrict" :options="dataRegion.city"
                   optionLabel="label" optionValue="value" placeholder="Pilih Kabupaten / Kota" size="small" />
             </div>
             <div class="grid grid-cols-[20%_80%] mb-5 items-center">
                <label class="label">
                   Kecamatan
                </label>
-               <Select class="w-full text-xs" v-model="inBlood" :disabled="!newPatient" :options="blood"
-                  optionLabel="label" optionValue="value" placeholder="Pilih Kecamatan" size="small" />
+               <Select class="w-full text-xs" v-model="formRegistration.district" :disabled="!newRegion" @change="getVillage"
+                  :options="dataRegion.district" optionLabel="label" optionValue="value" placeholder="Pilih Kecamatan" size="small" />
             </div>
             <div class="grid grid-cols-[20%_80%] mb-5 items-center">
                <label class="label">
                   Desa / Kelurahan
                </label>
-               <Select class="w-full text-xs" v-model="inBlood" :disabled="!newPatient" :options="blood"
+               <Select class="w-full text-xs" v-model="formRegistration.village" :disabled="!newRegion" :options="dataRegion.village"
                   optionLabel="label" optionValue="value" placeholder="Pilih Desa / Kelurahan" size="small" />
             </div>
             <div class="grid grid-cols-[20%_80%] mb-5">
                <label class="label mt-1">
                   Alamat
                </label>
-               <Textarea v-model="inAddress" :disabled="!newPatient" rows="3" cols="30" fluid
+               <Textarea v-model="formRegistration.address" :disabled="!newPatient" rows="3" cols="30" fluid
                   placeholder="Masukkan Alamat" size="small" />
             </div>
          </div>
@@ -187,7 +192,7 @@
             <i class="fa fa-times text-xs"></i>
             <span class="text-xs">Batal</span>
          </Button>
-         <Button severity="primary" size="small" @click="btnPendaftaran">
+         <Button severity="primary" size="small">
             <i class="fa fa-save text-xs"></i>
             <span class="text-xs">Simpan</span>
          </Button>
@@ -258,21 +263,37 @@
 </template>
 
 <script setup>
-import { ref, reactive } from 'vue';
+import { ref, reactive, watch } from 'vue';
+import api from '@/common/services/api'
 
 const visibleEmergencyModal = ref(false);
 
-const inNIK = ref('');
-const inName = ref('');
-const inGender = ref('');
-const inBirthPlace = ref('');
-const inBirthDate = ref('');
-const inBlood = ref('');
-const inJob = ref('');
-const inPhone = ref('');
-const inAddress = ref('');
+const formRegistration = reactive({
+   nik: '',
+   name: '',
+   gender: '',
+   birthplace: '',
+   birthdate: '',
+   blood: '',
+   job: '',
+   phone: '',
+   address: '',
+   postalcode: '',
+   province: '',
+   city: '',
+   district: '',
+   village: '',
+});
 
 const newPatient = ref(false);
+const newRegion = ref(false);
+
+const dataRegion = reactive({
+   province  : [],
+   city  : [],
+   district  : [],
+   village  : [],
+});
 
 const languages = ref([
    { label: 'English', value: 'en' },
@@ -318,6 +339,105 @@ const mdlEmergency = reactive({
 });
 
 const errors = ref({});
+
+let timeout = null;
+
+watch(() => formRegistration.postalcode, () => {
+   clearTimeout(timeout);
+   timeout = setTimeout(async () => {
+      await getRegionByPostalCode()
+      newRegion.value = true
+   }, 500);
+});
+
+async function getRegionByPostalCode() {
+   try {
+      const response = await api.get(`/master-data/region?code=${formRegistration.postalcode}`)
+
+      formRegistration.province = response.data[0].provinceCode
+      formRegistration.city = response.data[0].cityCode
+      formRegistration.district = response.data[0].districtCode
+
+      getCity()      
+      getDistrict()      
+      getVillage()      
+      
+      return response
+   } catch (error) {
+      const errMsg = error.response?.data?.message || 'Gagal login. Periksa koneksi atau kredensial Anda.'
+      throw new Error(errMsg)
+   }
+}
+
+async function getProvince() {
+   try {
+      const response = await api.get(`/master-data/region/province`)
+
+      response.data.forEach((val) => {
+         dataRegion.province.push(
+            { label: val.provincename, value: val.provincecode },
+         )
+      });
+
+      return response
+   } catch (error) {
+      const errMsg = error.response?.data?.message || 'Gagal login. Periksa koneksi atau kredensial Anda.'
+      throw new Error(errMsg)
+   }
+}
+
+getProvince()
+
+async function getCity() {
+   try {
+      const response = await api.get(`/master-data/region/city?code=${formRegistration.province}`)
+
+      response.data.forEach((val) => {
+         dataRegion.city.push(
+            { label: val.cityname, value: val.citycode },
+         )
+      });
+
+      return response
+   } catch (error) {
+      const errMsg = error.response?.data?.message || 'Gagal login. Periksa koneksi atau kredensial Anda.'
+      throw new Error(errMsg)
+   }
+}
+
+async function getDistrict() {
+   try {
+      const response = await api.get(`/master-data/region/district?code=${formRegistration.city}`)
+
+      response.data.forEach((val) => {
+         dataRegion.district.push(
+            { label: val.districtname, value: val.districtcode },
+         )
+      });
+
+      return response
+   } catch (error) {
+      const errMsg = error.response?.data?.message || 'Gagal login. Periksa koneksi atau kredensial Anda.'
+      throw new Error(errMsg)
+   }
+}
+
+async function getVillage() {
+   try {
+      const response = await api.get(`/master-data/region/village?code=${formRegistration.district}`)
+
+      response.data.forEach((val) => {
+         dataRegion.village.push(
+            { label: val.villagename, value: val.villagecode },
+         )
+      });
+
+      return response
+   } catch (error) {
+      const errMsg = error.response?.data?.message || 'Gagal login. Periksa koneksi atau kredensial Anda.'
+      throw new Error(errMsg)
+   }
+}
 
 function resetFormEmergency() {
    mdlEmergency.name = '';
@@ -402,11 +522,11 @@ const findPatient = () => {
 const emit = defineEmits(['btnPendaftaran'])
 
 function btnPendaftaran() {
-   emit('btnPendaftaran', true)
+   emit('btnPendaftaran', false)
 }
 
 const onlyNumber = (event) => {
-   if (!/^\d$/.test(event.key)) {
+   if (!/[0-9]/.test(event.key)) {
       event.preventDefault();
    }
 };

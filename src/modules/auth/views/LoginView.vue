@@ -55,9 +55,14 @@ async function handleLogin() {
                 {{ errors.password }}
               </small>
               <span class="flex justify-center mt-3">
-                <Button severity="primary" size="small" class="w-full" @click="handleLogin">
+                <Button severity="primary" size="small" class="w-full" @click="handleLogin" v-if="!authStore.isLoading">
                   <i class="fa fa-sign-in text-xs"></i>
                   <span class="text-xs">Login</span>
+                </Button>
+
+                <Button severity="primary" size="small" class="w-full" disabled v-if="authStore.isLoading">
+                  <i class="fa fa-spinner text-xs"></i>
+                  <span class="text-xs">Loading</span>
                 </Button>
               </span>
             </div>
