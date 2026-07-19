@@ -9,6 +9,7 @@ import { definePreset } from "@primeuix/themes";
 
 import router from "./common/router";
 import "@fortawesome/fontawesome-free/css/all.css";
+import { ConfirmationService, ToastService } from "primevue";
 
 const app = createApp(App);
 const pinia = createPinia();
@@ -24,5 +25,6 @@ app.use(PrimeVue, {
 
 app.use(pinia);
 app.use(router);
+app.use(ConfirmationService);
 
 app.mount("#app");

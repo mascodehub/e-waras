@@ -3,7 +3,10 @@ import { ref, onMounted, onUnmounted, computed, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 
 import { useAppStore } from '@/stores/app.js'
+import { useAuthStore } from '../../modules/auth/stores/authStore'
 const appStore = useAppStore()
+const router = useRouter()
+const authStore = useAuthStore()
 
 let list_menu = [
     {
@@ -43,6 +46,11 @@ let list_menu = [
     }
 ];
 
+async function handleLogout(){
+    await authStore.logout()
+    router.push('/auth');
+}
+
 </script>
 
 <template>
@@ -62,6 +70,9 @@ let list_menu = [
                         <i :class=item.ICON></i> {{ item.MENU_NAME }}
                     </a>
                 </div>
+                <Button size="small" severity="contrast" class="w-full text-xs" @click="handleLogout">
+                    Logout
+                </Button>
             </div>
         </aside>
 
