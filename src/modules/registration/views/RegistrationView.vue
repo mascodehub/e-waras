@@ -22,20 +22,40 @@
 }
 </style>
 
+<script setup>
+
+import { useAppStore } from '@/stores/app.js'
+import { useRegistrationStore } from '../stores/registrationStore.js';
+
+import RegistrationTabList from './RegistrationTabList.vue';
+import RegistrationTabAddEdit from './RegistrationTabAddEdit.vue';
+
+const appStore = useAppStore()
+appStore.setTopbar('Pendaftaran');
+
+const registrationStore = useRegistrationStore()
+
+function tabList() {
+  registrationStore.setActiveTab('tabList');
+  registrationStore.setShowPendaftaran(false);
+}
+
+</script>
+
 <template>
   <div class="min-h-screen p-5 pt-14">
-    <Tabs v-model:value="activeTab">
+    <Tabs v-model:value="registrationStore.activeTab">
       <TabList>
         <Tab value="tabList" @click="tabList">List</Tab>
-        <Tab :hidden="!showPendaftaran" value="tabAddEdit">Pendaftaran</Tab>
+        <Tab :hidden="!registrationStore.showPendaftaran" value="tabAddEdit">Pendaftaran</Tab>
       </TabList>
 
       <TabPanels>
         <TabPanel value="tabList">
-          <RegistrationTabList @btnPendaftaran="isShowPendaftaran" />
+          <RegistrationTabList />
         </TabPanel>
         <TabPanel value="tabAddEdit">
-          <RegistrationTabAddEdit @btnPendaftaran="isShowPendaftaran" />
+          <RegistrationTabAddEdit />
         </TabPanel>
       </TabPanels>
     </Tabs>
@@ -44,22 +64,3 @@
 
 
 </template>
-
-<script setup>
-import { ref, reactive } from 'vue';
-
-import RegistrationTabList from './RegistrationTabList.vue';
-import RegistrationTabAddEdit from './RegistrationTabAddEdit.vue';
-
-const showPendaftaran = ref('')
-const activeTab = ref('tabList');
-
-function isShowPendaftaran(data) {
-  showPendaftaran.value = data;
-  activeTab.value = data ? 'tabAddEdit' : 'tabList';
-}
-
-function tabList() {
-  showPendaftaran.value = false;
-}
-</script>

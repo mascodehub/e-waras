@@ -103,10 +103,12 @@
 
 <script setup>
 import { onMounted } from 'vue'
-import { useRouter } from 'vue-router'
 import { ref } from 'vue';
 
 import { CustomerService } from '../../../services/dataCustomer';
+import { useRegistrationStore } from '../stores/registrationStore';
+
+const registrationStore = useRegistrationStore()
 
 const selectedLanguage = ref(null);
 let findTextName = ref('');
@@ -165,10 +167,9 @@ onMounted(() => {
    });
 });
 
-const emit = defineEmits(['btnPendaftaran'])
-
 function btnPendaftaran() {
-   emit('btnPendaftaran', true)
+   registrationStore.setShowPendaftaran(true);
+   registrationStore.setActiveTab('tabAddEdit');
 }
 
 </script>
