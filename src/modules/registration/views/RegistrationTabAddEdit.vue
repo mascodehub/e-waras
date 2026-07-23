@@ -247,8 +247,8 @@
             <div class="flex flex-col gap-1.5">
                <label for="name">Nama</label>
                <InputText id="name" v-model="mdlEmergency.name" placeholder="Masukkan Nama" size="small" autoFocus
-                  autocomplete="off" :invalid="!!errors.name" />
-               <small v-if="errors.name" class="text-red-500">
+                  autocomplete="off" :invalid="!!errors.name && mdlEmergency.name == ''" />
+               <small v-if="errors.name && mdlEmergency.name == ''" class="text-red-500">
                   {{ errors.name }}
                </small>
             </div>
@@ -256,24 +256,24 @@
                <label for="email">Hubungan</label>
                <Select class="w-full text-xs" v-model="mdlEmergency.relation" :options="languages" optionLabel="label"
                   optionValue="value" placeholder="Pilih Hubungan" showClear size="small"
-                  :invalid="!!errors.relation" />
-               <small v-if="errors.relation" class="text-red-500">
+                  :invalid="!!errors.relation && mdlEmergency.relation == ''" />
+               <small v-if="errors.relation && mdlEmergency.relation == ''" class="text-red-500">
                   {{ errors.relation }}
                </small>
             </div>
             <div class="flex flex-col gap-1.5">
                <label for="email">No HP</label>
                <InputText v-model="mdlEmergency.phone" maxlength="15" inputmode="numeric" placeholder="Masukkan No HP"
-                  size="small" autocomplete="off" @keydown="onlyNumber" :invalid="!!errors.phone" />
-               <small v-if="errors.phone" class="text-red-500">
+                  size="small" autocomplete="off" @keydown="onlyNumber" :invalid="!!errors.phone && mdlEmergency.phone == ''" />
+               <small v-if="errors.phone && mdlEmergency.phone == ''" class="text-red-500">
                   {{ errors.phone }}
                </small>
             </div>
             <div class="flex flex-col gap-1.5">
                <label for="email">Alamat</label>
                <Textarea v-model="mdlEmergency.address" rows="3" cols="30" fluid placeholder="Masukkan Alamat"
-                  size="small" :invalid="!!errors.address" />
-               <small v-if="errors.address" class="text-red-500">
+                  size="small" :invalid="!!errors.address  && mdlEmergency.address == ''" />
+               <small v-if="errors.address  && mdlEmergency.address == ''" class="text-red-500">
                   {{ errors.address }}
                </small>
             </div>
