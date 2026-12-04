@@ -100,13 +100,13 @@ const router = createRouter({
   routes
 })
 
-import { useAuthStore } from '@/modules/auth/stores/authStore'
+// import { useAuthStore } from '@/modules/auth/stores/authStore'
 
 router.beforeEach(async (to, from, next) => {
   NProgress.start()
 
-  const authStore = useAuthStore()
-  const isAuth = authStore.isAuthenticated
+  // const authStore = useAuthStore()
+  // const isAuth = authStore.isAuthenticated
   
   // if (to.path !== '/auth' && !isAuth) {
   //   next('/auth')
