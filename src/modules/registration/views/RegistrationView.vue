@@ -31,7 +31,7 @@ import RegistrationTabList from './RegistrationTabList.vue';
 import RegistrationTabAddEdit from './RegistrationTabAddEdit.vue';
 
 const appStore = useAppStore()
-appStore.setTopbar('Pendaftaran');
+appStore.setTopbar('Daftar Pasien');
 
 const registrationStore = useRegistrationStore()
 

@@ -5,6 +5,7 @@ export const useRegistrationStore = defineStore("registration", () => {
   // ── State ─────────────────────────────────────────────────
   const showPendaftaran = ref(false);
   const activeTab = ref("tabList");
+  const errors = ref({});
   // ── Getters ───────────────────────────────────────────────
   //   const theme = computed(() => darkMode.value ? 'simrsDark' : 'simrsLight')
 
@@ -34,6 +35,7 @@ export const useRegistrationStore = defineStore("registration", () => {
     setActiveTab,
     activeTab,
     setShowPendaftaran,
-    showPendaftaran
+    showPendaftaran,
+    errors,
   };
 });

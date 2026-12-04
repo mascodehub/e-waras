@@ -48,7 +48,7 @@
                </Button>
                <Button severity="primary" size="small" class="ml-1" @click="btnPendaftaran">
                   <i class="fa fa-plus text-xs"></i>
-                  <span class="text-xs">Kunjungan</span>
+                  <span class="text-xs">Pasien</span>
                </Button>
             </div>
          </div>
@@ -168,6 +168,7 @@ onMounted(() => {
 });
 
 function btnPendaftaran() {
+   registrationStore.errors = {};
    registrationStore.setShowPendaftaran(true);
    registrationStore.setActiveTab('tabAddEdit');
 }

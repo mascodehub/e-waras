@@ -18,32 +18,46 @@ let list_menu = [
     },
     {
         IDMENU: 2,
-        MENU_NAME: 'Pendaftaran',
+        MENU_NAME: 'Daftar Pasien',
         ICON: 'fa fa-hospital-user',
         STATUS: 0,
-        URL: 'pendaftaran',
+        URL: 'daftar-pasien',
     },
     {
         IDMENU: 3,
+        MENU_NAME: 'Daftar Kunjungan',
+        ICON: 'fa fa-book-medical',
+        STATUS: 0,
+        URL: 'daftar-kunjungan',
+    },
+    {
+        IDMENU: 4,
         MENU_NAME: 'Triase',
         ICON: 'fa fa-bandage',
         STATUS: 0,
         URL: 'triase',
     },
     {
-        IDMENU: 4,
+        IDMENU: 5,
         MENU_NAME: 'Pemeriksaan',
         ICON: 'fa fa-stethoscope',
         STATUS: 0,
         URL: 'pemeriksaan',
     },
     {
-        IDMENU: 5,
+        IDMENU: 6,
         MENU_NAME: 'Farmasi',
         ICON: 'fa fa-staff-snake',
         STATUS: 0,
         URL: 'farmasi',
-    }
+    },
+    // {
+    //     IDMENU: 7,
+    //     MENU_NAME: 'Rekam Medis',
+    //     ICON: 'fa fa-file-medical-alt',
+    //     STATUS: 0,
+    //     URL: 'rekam-medis',
+    // }
 ];
 
 async function handleLogout(){

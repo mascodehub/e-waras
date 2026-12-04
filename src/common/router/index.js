@@ -15,10 +15,10 @@ const routes = [
         meta:      { topbar: 'Dashboard'},
       },
       {
-        path: 'pendaftaran',
-        name: 'pendaftaran',
+        path: 'daftar-pasien',
+        name: 'daftar-pasien',
         component: () => import('@/modules/registration/views/RegistrationView.vue'),
-        meta:      { topbar: 'Pendaftaran'},
+        meta:      { topbar: 'Daftar Pasien'},
       },
       // {
       //   path: 'igd',
@@ -108,9 +108,9 @@ router.beforeEach(async (to, from, next) => {
   const authStore = useAuthStore()
   const isAuth = authStore.isAuthenticated
   
-  if (to.path !== '/auth' && !isAuth) {
-    next('/auth')
-  } else if (to.path === '/auth' && isAuth) {
+  // if (to.path !== '/auth' && !isAuth) {
+  //   next('/auth')
+  // } else if (to.path === '/auth' && isAuth) {
     // Import store di sini untuk hindari circular dependency
     const { useAppStore }   = await import('../../stores/app.js')
     const appStore   = useAppStore()
@@ -119,9 +119,9 @@ router.beforeEach(async (to, from, next) => {
     appStore.setTopbar(to.meta.topbar)
   
     next('/')
-  } else {
-    next()
-  }
+  // } else {
+  //   next()
+  // }
 
 })
 
