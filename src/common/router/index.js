@@ -100,17 +100,17 @@ const router = createRouter({
   routes
 })
 
-// import { useAuthStore } from '@/modules/auth/stores/authStore'
+import { useAuthStore } from '@/modules/auth/stores/authStore'
 
 router.beforeEach(async (to, from, next) => {
   NProgress.start()
 
-  // const authStore = useAuthStore()
-  // const isAuth = authStore.isAuthenticated
+  const authStore = useAuthStore()
+  const isAuth = authStore.isAuthenticated
   
-  // if (to.path !== '/auth' && !isAuth) {
-  //   next('/auth')
-  // } else if (to.path === '/auth' && isAuth) {
+  if (to.path !== '/auth' && !isAuth) {
+    next('/auth')
+  } else if (to.path === '/auth' && isAuth) {
     // Import store di sini untuk hindari circular dependency
     const { useAppStore }   = await import('../../stores/app.js')
     const appStore   = useAppStore()
@@ -119,9 +119,9 @@ router.beforeEach(async (to, from, next) => {
     appStore.setTopbar(to.meta.topbar)
   
     next('/')
-  // } else {
-  //   next()
-  // }
+  } else {
+    next()
+  }
 
 })
 
